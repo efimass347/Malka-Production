@@ -19,7 +19,7 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--btn);color:#fff
 <style>#login{position:fixed;inset:0;z-index:20;background:var(--head);overflow:auto;padding:max(10vh,24px) 20px}#login form{max-width:420px;margin:auto;display:grid;gap:14px}#login label{display:grid;gap:4px}#login input{width:100%}#login button{background:var(--btn);color:#fff}#lmsg{min-height:1.5em;font-weight:500}#vo{display:none;background:#fff;border-radius:6px;padding:4px 10px;font-weight:500}body.view #vo{display:inline-block}body.view :is(#read,#tools,#drag,#undo,#back,#st2,#raw,#det .row,#chk .ok,#chk [data-no],#set .in>:not(#op)){display:none!important}body.view #op{margin:0!important}body.view .bar.on{touch-action:auto;cursor:pointer}</style>
 <div id="login" hidden><form id="lf"><h1>גאנט מלכה</h1><p>מתחברים פעם אחת בכל מכשיר.</p><label id="lul">כתובת הסקריפט<input id="lu" dir="ltr" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec"></label><label>סיסמה<input id="lp" type="password" autocomplete="current-password" required></label><button id="lb">התחבר</button><p id="lmsg" role="alert"></p></form></div>
 <style>header{background:var(--head)}#src{margin-top:14px}#src button,#src select{border-color:currentColor}#src button{background:var(--btn);color:#fff}#rst{font-size:15px}#say{font-size:18px;margin-top:8px;max-width:60ch}#days{margin-top:16px}#days button{flex:1 1 56px;padding:6px 4px;background:transparent;border-color:currentColor}#days button[aria-pressed=true]{background:var(--btn)}</style>
-<header class="band"><div class="in"><h1 id="ttl">השבוע במבשלה</h1><p id="say" role="status"></p><div class="row" id="src"><label class="row">שבוע<select id="week"></select></label><button id="read">קרא מהלו"ז</button><span id="vo">לצפייה בלבד</span><span id="rst" role="status"></span></div><div class="row" id="days"></div></div></header>
+<header class="band"><div class="in"><h1 id="ttl">השבוע במבשלה</h1><p id="say" role="status"></p><div class="row" id="src"><label class="row">שבוע<select id="week"></select></label><button id="tb">מצב המיכלים</button><button id="read">קרא מהלו"ז</button><span id="vo">לצפייה בלבד</span><span id="rst" role="status"></span></div><div class="row" id="days"></div></div></header>
 <style>
 #tools{justify-content:space-between;margin-bottom:12px}#rate button{min-height:44px}
 #board{overflow-x:auto;border-bottom:1px solid var(--line);margin-inline:calc(-1*max(4vw,16px))}
@@ -52,6 +52,11 @@ button{cursor:pointer}button[aria-pressed=true]{background:var(--btn);color:#fff
 #chain{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 24px}#chain span{color:var(--ink);border-radius:6px;padding:8px 12px;font-size:14px}#chain span+span::before{content:'ואז ';opacity:.85}
 .lv{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0}.lv i{display:block;height:18px;border-radius:4px;background:#f0b27e;min-width:2px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px 48px}h3{font-size:17px;margin:0 0 8px}.wk i{background:#9dbaf0}
 @media(max-width:500px){.lv{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto}}</style>
+<style>#tw{width:min(1040px,100vw);max-width:100vw;height:min(100dvh,900px);max-height:100dvh;border:0;padding:0;background:var(--bg);color:var(--ink);border-radius:12px;direction:rtl}#tw::backdrop{background:#4a382e80}@media(max-width:600px){#tw{width:100vw;height:100dvh;border-radius:0}}
+#rst.late{background:#fbdee2;border-radius:6px;padding:4px 10px}#tw .top{position:sticky;top:0;z-index:2;background:var(--head);padding:max(14px,env(safe-area-inset-top)) 16px 12px}#tw .top h2{margin:0;flex:1}#td{display:flex;gap:6px;overflow-x:auto;margin-top:10px}#td button{flex:none;padding:6px 12px}#td button[aria-pressed=true]{background:var(--btn);color:#fff}#tc{padding:14px 16px max(28px,env(safe-area-inset-bottom))}#tc h3{margin:20px 0 4px}
+#tal{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:6px}#tal li{background:#fbdee2;border-radius:8px;padding:8px 12px}.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}.tn{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:2px 8px;padding:12px 0;border-bottom:1px solid var(--line)}.tn>b{font-size:24px;line-height:1.1;font-weight:700}.tn .h{display:flex;justify-content:space-between;gap:8px;font-weight:500}.tn .h span{font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tb{display:flex;height:14px;border-radius:4px;background:#eee7dd;overflow:hidden;margin:5px 0}.tb i{display:block;height:100%;background:#efc46a}.tb i.up{background:#8fcf9a}.tb i.out{background:repeating-linear-gradient(135deg,#f3b3ac 0 4px,#fbdee2 4px 8px)}.tn p{margin:0;font-size:14px}.tn.e>b,.tn.e .h{color:var(--soft)}</style>
+<dialog id="tw" aria-labelledby="twh"><div class="top"><div class="row"><h2 id="twh">מצב המיכלים</h2><button id="tx">סגור</button></div><div id="td"></div></div><div id="tc"></div></dialog>
 <section class="band" id="why"><div class="in"><p class="big" id="drv"></p><div id="chain"></div><div class="two"><div><h3>מה היה מקצר את היום הזה</h3><div id="lev"></div></div><div class="wk"><h3>מה קובע את סוף היום, לאורך השבוע</h3><div id="wk"></div></div></div><p class="soft" style="margin-top:12px">סוף היום כאן הוא הניקוי האחרון ב-CIP. הבישול של הצהריים נמשך אחריו ולא נספר.</p></div></section>
 <style>table{width:100%;border-collapse:collapse}th{font-size:14px;font-weight:500;color:var(--soft)}td,th{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}td i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:7px}td small{display:block;color:var(--soft);font-size:14px}td:last-child{width:28%}</style>
 <section class="band"><div class="in"><h2 id="lh">סדר היום</h2><table><thead><tr><th>שעות</th><th>משימה</th><th id="wh">תפקיד</th></tr></thead><tbody id="list"></tbody></table></div></section>
@@ -83,7 +88,7 @@ ready.then(()=>{if(docs['settings/source'])return;if(view)$('say').textContent='
 const db={doc:k=>({set:v=>ready.then(()=>new Promise((a,b)=>{if(view)return b(new Error('לצפייה בלבד'));v=JSON.parse(JSON.stringify(v));docs[k]=v;const q=queue[k];queue[k]={v,w:[...(q?q.w:[]),[a,b]]};run??=flush()})),
  onSnapshot:f=>{(subs[k]??=[]).push(f);let on=true;if(k==='settings/source'&&!docs&&api&&pass){const c=G('src');if(c)try{const v=JSON.parse(c);setTimeout(()=>{if(on&&!docs)f({exists:true,data:()=>v,metadata:{fromCache:true}})})}catch{}}ready.then(()=>on&&f(snap(k)));return()=>{on=false;subs[k]=subs[k].filter(x=>x!==f)}}})};
 const file={callTool:()=>call('file')};
-window.claude={use:async n=>n==='db'?db:n==='mcp'?file:null};
+window.claude={stat:()=>ready.then(()=>call('stat')),use:async n=>n==='db'?db:n==='mcp'?file:null};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&docs&&!run)pull().catch(()=>{})});
 setInterval(()=>{if(view&&!document.hidden&&docs)pull().catch(()=>{})},3e5);
 $('out').onclick=()=>{for(const k of['api','pass','src','view'])S(k,null);history.replaceState(null,'',location.pathname);location.reload()};
@@ -93,9 +98,9 @@ $('out').onclick=()=>{for(const k of['api','pass','src','view'])S(k,null);histor
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const p2=n=>String(n).padStart(2,'0'),hm=m=>{m=Math.round(m);return p2(Math.floor(m/60)%24)+':'+p2(m%60)};
-const L={cip:['CIP','#adc6f2'],past:['פסטור','#f3b3ac'],keg:['חביות','#dfc3a4'],bot:['בקבוק','#a5d8d3'],can:['פחיות','#f2b8d2'],cent:['צנטריפוגה','#cfb6e8'],brew:['בישול וטחינה','#f7c79b'],yeast:['שמרים','#ebdf9a'],hop:['HopGun','#b8dcaa'],tank:['חיטוי והכנות','#c7cedb'],chk:['בדיקות','#d3ccc4']};
+const L={cip:['CIP','#adc6f2'],past:['פסטור','#f3b3ac'],keg:['חביות','#dfc3a4'],bot:['בקבוק','#a5d8d3'],can:['פחיות','#f2b8d2'],cent:['צנטריפוגה','#cfb6e8'],brew:['בישול וטחינה','#f7c79b'],yeast:['שמרים','#ebdf9a'],hop:['HopGun','#b8dcaa'],san:['חיטוי','#a9dcec'],prep:['הכנות למחר','#c7cedb'],tank:['העברות','#d9d2ea'],chk:['בדיקות','#d3ccc4']};
 /* key: [label, default, is time] */
-const PD={on:['הדלקת המפסטרת',390,1],day:['התחלת יום',420,1],san:['חיטוי מפסטרת וחביות, דק׳',120],gas:['הזרמה וגיזוז, דק׳',15],b4:['באפר עד 400 ל׳, דק׳',20],b8:['מ-400 עד 800 ל׳, דק׳',20],keg:['דק׳ ל-20 חביות',40],bph:['בקבוקים בשעה',2200],dl:['בלת"מים בבקבוק, דק׳',30],op:['פתיחת מכונת בקבוק, דק׳',60],cs:['הנעה וחיטוי צנטריפוגה, דק׳',45],cx:['הכנת צנטריפוגה ביום ראשון, דק׳',20],rt:['צנטריפוגה, בירה עכורה, ל׳/שעה',2000],rf:['צנטריפוגה, בירה צלולה, ל׳/שעה',6000],cc:['CIP צנטריפוגה, דק׳',54],ct:['CIP מיכל, דק׳',78],cb:['CIP בקבוק, דק׳',45],cp:['CIP מפסטרת וחביות, דק׳',50],ch:['CIP HopGun, דק׳',45],ml:['טחינה, דק׳',45],br:['בישול עד המיכל, דק׳',360],noon:['תחילת בישול צהריים',780,1],st:['חיטוי מיכל, דק׳',25],hv:['קצירת שמרים, דק׳',27],ck:['בדיקות יומיות, דק׳',30],co:['CO2 למיכל, דק׳',5],hp:['HopGun: הכנה וכשות, דק׳',42],hc:['סגירת HopGun',780,1],hd:['HopGun: פירוק, דק׳',25],kw:['שטיפת 20 חביות, דק׳',5]};
+const PD={on:['הדלקת המפסטרת',390,1],day:['התחלת יום',420,1],san:['חיטוי מפסטרת וחביות, דק׳',120],gas:['הזרמה וגיזוז, דק׳',15],b4:['באפר עד 400 ל׳, דק׳',20],b8:['מ-400 עד 800 ל׳, דק׳',20],keg:['דק׳ ל-20 חביות',40],bph:['בקבוקים בשעה',2200],dl:['בלת"מים בבקבוק, דק׳',30],op:['פתיחת מכונת בקבוק, דק׳',60],cs:['הנעה וחיטוי צנטריפוגה, דק׳',45],cx:['הכנת צנטריפוגה ביום ראשון, דק׳',20],rt:['צנטריפוגה, בירה עכורה, ל׳/שעה',2000],rf:['צנטריפוגה, בירה צלולה, ל׳/שעה',6000],cc:['CIP צנטריפוגה, דק׳',54],ct:['CIP מיכל, דק׳',78],cb:['CIP בקבוק, דק׳',45],cp:['CIP מפסטרת וחביות, דק׳',50],ch:['CIP HopGun, דק׳',45],ml:['טחינה, דק׳',45],br:['בישול עד המיכל, דק׳',360],noon:['תחילת בישול צהריים',780,1],sa:['חיטוי מיכלים לבישול',600,1],sn:['חיטוי מיכל, דק׳',20],ht:['קצירת שמרים: שעה',660,1],h2:['קצירה שנייה באותו יום: שעה',840,1],hq:['קצירה: העברה, דק׳',7],hx:['קצירה: שמרים ראשונים לביוב, תופס CIP, דק׳',5],lt:['ניקוי מיכל אחרי מילוי מסתיים עד',1140,1],tu:['טבלת המיכלים כבר כוללת את היום אם עודכנה אחרי',780,1],ck:['בדיקות יומיות, דק׳',30],co:['CO2 למיכל, דק׳',5],hs:['HopGun: כמה אחרי תחילת הבישול, דק׳',30],ha:['HopGun: חיטוי והרכבה, דק׳',30],hc:['סגירת HopGun',780,1],hd:['HopGun: פירוק, דק׳',25],kw:['שטיפת 20 חביות, דק׳',5]};
 const NM={'א':'ראשון','ב':'שני','ג':'שלישי','ד':'רביעי','ה':'חמישי','ו':'שישי','ש':'שבת'},M=Math.max;
 let P=Object.fromEntries(Object.entries(PD).map(([k,v])=>[k,v[1]])),d=0,who='',sel='',db=null,busy=0,O={},N={},F={},AP={},hist=[],drag=null,skip=false,names=false;
 let SRC=null,WK=null,wid='';
@@ -113,7 +118,7 @@ function readBook(bytes,ff){
 const MON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוג','ספט','אוק','נוב','דצמ'],cl=x=>String(x??'').replace(/\s+/g,' ').trim();
 function weeks(book){const W={};let tanks=null;
  for(const{name,G}of book){const mo=MON.findIndex(m=>name.startsWith(m))+1,yr=name.match(/(?:20)?(\d\d)\s*$/);if(!mo||!yr||!G[2])continue;const c={};for(const k in COLS)for(const L0 in G[2])if(!c[k]&&COLS[k].test(cl(G[2][L0])))c[k]=L0;if(!c.brew||!c.cent)continue;
-  const hd=Object.entries(G[2]),tc=hd.find(h=>cl(h[1])==='מיכל')?.[0],vc=hd.find(h=>cl(h[1])==='מצב נוכחי')?.[0],bc=hd.find(h=>cl(h[1])==='בירה')?.[0];if(tc&&vc){const q={};for(const i in G){const m=cl(G[i][tc]).match(/^מיכל (\d+)\s*\(([\d,]+)/);if(m)q[m[1]]={cap:+m[2].replace(',',''),vol:Math.round(+G[i][vc])||0,beer:cl(G[i][bc])}}if(Object.values(q).some(t=>t.vol))tanks=q}
+  const hd=Object.entries(G[2]),tc=hd.find(h=>cl(h[1])==='מיכל')?.[0],vc=hd.find(h=>cl(h[1])==='מצב נוכחי')?.[0],bc=hd.find(h=>cl(h[1])==='בירה')?.[0],ac=hd.find(h=>cl(h[1])==='אצווה')?.[0],sc=hd.find(h=>cl(h[1])==='מצב')?.[0];if(tc&&vc){const q={};for(const i in G){const m=cl(G[i][tc]).match(/^מיכל (\d+)\s*\(([\d,]+)/);if(m)q[m[1]]={cap:+m[2].replace(',',''),vol:Math.round(+G[i][vc])||0,beer:cl(G[i][bc]),b:cl(G[i][ac]).replace(/\.0$/,'').slice(0,20),st:cl(G[i][sc]).slice(0,30)}}if(Object.values(q).some(t=>t.vol))tanks=q}
   let cur=null,y=2000+ +yr[1];
   for(let i=3;i<=45;i++){const g=G[i];if(!g||!/^[א-ה]$/.test(cl(g.B))||!/^\d/.test(cl(g.A)))continue;const[a,b]=cl(g.A).split('.');let m=b&&+b?+b:mo;if(!+(b||0)&&+a>=24&&i<=7)m=mo===1?12:mo-1;if(m===1&&mo>=9&&mo<=10&&b==='1')m=10;const yy=m<mo-6?y+1:m>mo+6?y-1:y,t=new Date(yy,m-1,+a),L0=cl(g.B);
    if(L0==='א'||!cur||t-cur.t>6*864e5)cur={t,days:[]};const day={l:L0,dt:a+'.'+m,c:{}};for(const k in c){const v=cl(g[c[k]]);if(v&&!/^~+$/.test(v))day.c[k]=v}cur.days.push(day);
@@ -135,7 +140,7 @@ function understand(day,i,all,tanks){const c=day.c,w=[],o={brews:[],bots:[],kegs
  if(c.bot&&/משטח|\d\.\d/.test(c.bot))o.bots=fill(c.bot,'bot');else if(c.bot)w.push('בעמודת הבקבוק כתוב: '+c.bot);
  if(c.keg)o.kegs=fill(c.keg,'keg');
  if(c.can)o.cans=[{txt:c.can,beer:beerOf(c.can)}];
- if(c.cent){const m=c.cent.match(/(\d{1,2})\s*\)?\s*ל\s*-?\s*(\d{1,2})(?!\d)/);if(m){const fr=+m[1],to=+m[2],beer=beerOf(c.cent.slice(0,m.index)).replace(/\sמ$/,'')||tanks[fr]?.beer||'';let v=lit(c.cent),g='';if(!v){const t=tanks[fr];if(t?.vol&&t.beer&&beer.split(' ').some(q=>q.length>2&&t.beer.includes(q)))v=t.vol;else{v=Math.round((t?.cap||4000)*.95);g='נפח משוער לפי גודל המיכל'}}if(g)w.push('צנטריפוגה ממיכל '+fr+': '+g);o.cents.push({fr,to,beer,vol:v})}else w.push('צנטריפוגה: לא הבנתי "'+c.cent+'"')}
+ if(c.cent){const m=c.cent.match(/(\d{1,2})\s*\)?\s*ל\s*-?\s*(\d{1,2})(?!\d)/);if(m){const fr=+m[1],to=+m[2],beer=beerOf(c.cent.slice(0,m.index)).replace(/\sמ$/,'')||tanks[fr]?.beer||'';let v=lit(c.cent),g='';if(!v){const t=tanks[fr];if(t?.vol&&t.beer&&beer.split(' ').some(q=>q.length>2&&t.beer.includes(q)))v=t.vol;else{v=Math.round((t?.cap||4000)*.95);g='נפח משוער לפי גודל המיכל'}}if(g)w.push('צנטריפוגה ממיכל '+fr+': '+g);o.cents.push({fr,to,beer,vol:v,lit:lit(c.cent)})}else w.push('צנטריפוגה: לא הבנתי "'+c.cent+'"')}
  if(c.move){if(/פחיות/.test(c.move))o.cantr.push({beer:beerOf(c.move),vol:lit(c.move)});else o.moves.push(c.move)}
  if(c.hg&&!/מגיע|יוצא|חופש/.test(c.hg)){let tk=tankOf(c.hg)||+(c.hg.match(/-\s*(\d{1,2})\b/)||[])[1]||null;const beer=beerOf(c.hg);if(!tk)tk=+Object.keys(tanks).find(t=>beer&&tanks[t].beer&&(tanks[t].beer.includes(beer)||beer.includes(tanks[t].beer)))||null;if(!tk)for(const q of all.slice(0,i+1))for(const z of(q.c.brew||'').split('+'))if(beer&&z.includes(beer))tk=tankOf(z)||tk;o.hgs.push({beer,tk});if(!tk)w.push('HopGun: לא כתוב מיכל')}
  return o}
@@ -145,18 +150,18 @@ const mem={k:'',v:[]};
 function plan(i,Q,fast){const k=JSON.stringify([wid,Q,O,N,F,fast??0]);if(mem.k!==k){mem.k=k;mem.v=planWeek(Q,fast)}return mem.v[i]||[]}
 function planWeek(P,fast){const R=[];let carry=[];const clean=new Set,days=WK?.days||[];
  days.forEach((day,i)=>{const u=U[i],nx=U[i+1],pv=U[i-1],T=[],seen={},mv=O[i]||{},nw=N[i]||{},H={h:1},busy=[];
- const a=(l,n,s,dur,w,det='',note='',o={})=>{let k=l+'|'+n;seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='|'+seen[k];const moved=k in mv;if(moved)s=mv[k];T.push({k,l,n,s,e:dur==null?null:s+dur,w:k in nw?nw[k]:w||dflt({l,n,s}),det,note,o,moved});return s+(dur||0)};
+ const a=(l,n,s,dur,w,det='',note='',o={})=>{let k=o.key||l+'|'+n;seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='|'+seen[k];const moved=k in mv;if(moved)s=mv[k];T.push({k,l,n,s,e:dur==null?null:s+dur,w:k in nw?nw[k]:w||dflt({l,n,s}),det,note,o,moved});return s+(dur||0)};
  const fit=(t,n)=>{let x=t;for(const[b,e]of[...busy].sort((p,q)=>p[0]-q[0]))if(x<e-.01&&x+n>b+.01)x=e;return x};
- const cip=(n,ready,dur,w,det,note,o)=>{const k='cip|'+n,s=o?.now!=null?ready:fit(ready,dur),e=a('cip',n,s,dur,w,det,note,o);busy.push([T[T.length-1].s,e]);return e};
+ const cip=(n,ready,dur,w,det,note,o)=>{const k='cip|'+n,s=o?.now!=null||o?.fix?ready:fit(ready,dur),e=a('cip',n,s,dur,w,det,note,o);busy.push([T[T.length-1].s,e]);return e};
  const tl=t=>t?'מיכל '+t:'',bt=q=>[q.beer,tl(q.tk)].filter(Boolean).join(', ');
  const pas=u.kegs.length||u.bots.length||u.cantr.length,pt=[...new Set([...u.kegs,...u.bots].flatMap(q=>[q.also,q.tk]).filter(Boolean))],am=u.brews.find(b=>b.at==='am'),pm=u.brews.find(b=>b.at==='pm');
  const beers=new Set([...u.kegs,...u.bots].map(q=>q.tk||q.beer));
  let g=null;if(pas){const ds=pt.length?'מיכלים '+pt.join(', '):'',o=a('past','הדלקה וחיטוי',P.on,P.san,'','מפסטרת ומכונת חביות. '+ds,'כולל חיטוי הקו: קיטור 10 דק׳, חנקן 5 דק׳. אישור שלב כל כ-10 דק׳');g=a('past','הזרמה וגיזוז',o,P.gas,'',ds,beers.size>1?'* בירה אחרי בירה: לבדוק את הסדר':'',{h:1,min:[o,'החיטוי של המפסטרת מסתיים']})}
  const co=new Set([...pt,...u.cents.map(c=>c.fr),...(nx?.cents||[]).map(c=>c.fr),...(pv?.cents||[]).map(c=>c.to)]);
  a('chk','בדיקות בוקר',P.day,P.ck+co.size*P.co,'',co.size?'CO2 במיכלים '+[...co].sort((x,y)=>x-y).join(', '):'ללא בדיקות CO2','',H);
- let amE=null,amS=null,pmS=null,pmE=null,mill=null;const bv=b=>[tl(b.tk),b.vol?b.vol.toLocaleString('en')+' ל׳':'',b.first?'':'המשך מילוי המיכל'].filter(Boolean).join(', ');
- if(am){amE=a('brew','בישול '+am.beer,P.day,P.br,'',bv(am));amS=T[T.length-1].s}
- if(pm){pmE=a('brew','בישול '+pm.beer,P.noon,P.br,'',bv(pm),'',amE!=null?{min:[amE,'בישול הבוקר מתחיל לעבור למיכל']}:{});pmS=T[T.length-1].s;mill=a('brew','טחינה לצהריים',am?P.day+60:P.day,P.ml,'',pm.beer,am?'אחרי שהגריסט הראשון התרוקן. השעה היא הנחה':'',{h:1,...(am?{min:[amS,'הגריסט הראשון מתחיל להתרוקן']}:{}),max:[pmS,'בישול הצהריים מתחיל']})}
+ const bn=b=>'בישול '+b.beer+(b.tk?' למיכל '+b.tk:'');let amE=null,amS=null,pmS=null,pmE=null,mill=null;const bv=b=>[b.vol?b.vol.toLocaleString('en')+' ל׳':'',b.first?'':'המשך מילוי המיכל'].filter(Boolean).join(', ');
+ if(am){amE=a('brew',bn(am),P.day,P.br,'',bv(am),'',{key:'brew|בישול '+am.beer});amS=T[T.length-1].s}
+ if(pm){pmE=a('brew',bn(pm),P.noon,P.br,'',bv(pm),'',{key:'brew|בישול '+pm.beer,...(amE!=null?{min:[amE,'בישול הבוקר מתחיל לעבור למיכל']}:{})});pmS=T[T.length-1].s;mill=a('brew','טחינה לצהריים',am?P.day+60:P.day,P.ml,'',pm.beer,am?'אחרי שהגריסט הראשון התרוקן. השעה היא הנחה':'',{h:1,...(am?{min:[amS,'הגריסט הראשון מתחיל להתרוקן']}:{}),max:[pmS,'בישול הצהריים מתחיל']})}
  if(nx?.brews.some(b=>b.at==='am'))a('brew','טחינה למחר',P.noon+30,P.ml,'',nx.brews.find(b=>b.at==='am').beer,'',{h:1,...(pmS!=null?{min:[pmS,'הגריסט של הצהריים מתחיל להתרוקן']}:{})});
  let op=null,be=null,ke=null;if(u.bots.length){op=a('bot','פתיחת מכונה',P.day,P.op,'','תוויות ותאריכים','',H);let t=g+P.b4+P.b8;u.bots.forEach((q,z)=>{t=be=a('bot',q.n+' משטחי בקבוק',t,q.n*1728/P.bph*60+(z?0:P.dl),'',bt(q)+(q.end?', מסיימים':''),'',{h:1,min:z?[t,'הבקבוק הקודם מסתיים']:[g+P.b4+P.b8,'הבאפר מגיע ל-800 ליטר']})})}
  if(u.kegs.length){let t=g+P.b4;const k0=t;u.kegs.forEach((q,z)=>{t=ke=a('keg',q.n+' חביות',t,q.n/20*P.keg,'',bt(q)+(q.also?', וגם ממיכל '+q.also:'')+(q.end?', מסיימים':''),'אדם אחד צמוד כל הזמן',{h:1,min:z?[t,'החביות הקודמות מסתיימות']:[k0,'הבאפר מגיע ל-400 ליטר']})});if(u.kegs.reduce((q,x)=>q+x.n,0)/20*P.keg>=300)a('keg','מחליף להפסקה',720,30,'','במקום ממלא החביות, חצי שעה','לא צריך הכשרה',{h:1,min:[k0,'החביות מתחילות'],max:[ke,'החביות מסתיימות']})}
@@ -164,29 +169,35 @@ function planWeek(P,fast){const R=[];let carry=[];const clean=new Set,days=WK?.d
  u.moves.forEach(q=>a('tank','העברה בין מיכלים',P.day+60,null,'',q,'הזמן לא ידוע'));
  u.cans.forEach(q=>a('can','מילוי פחיות',P.day,null,'',q.txt,'הקצב לא ידוע. מיד בסיום מנקים את המערך, כשעה, בלי CIP'));
  /* the one CIP: centrifuge first, then bottles, pasteurizer, HopGun, and tanks wherever there is room */
- const jobs=carry;carry=[];let hp=null,hz=null;
- if(u.hgs.length){const q=u.hgs[0];hp=a('hop','הכנה וכשות',mill!=null&&!am?P.day+P.ml:P.day,P.hp,'',bt(q),'לבדוק gravity לפני',H);hz=a('hop','סגירה ופירוק',P.hc,P.hd,'',tl(q.tk),'',{h:1,min:[hp,'הכנת ה-HopGun מסתיימת']})}
- u.cents.forEach(q=>{const sun=day.l==='א',c0=sun?a('cent','הכנת צנטריפוגה',P.day,P.cx,'',`200 ל׳ מים במיכל ${q.to} וחיבור ${q.fr} ל-${q.to}`,'רק בימי ראשון. בשאר השבוע זה נעשה ערב לפני',H):P.day,c=a('cent','הכנה',c0,P.cs,'',`מיכל ${q.fr} ל-${q.to}`,sun?'':'המים והחיבור נעשים ערב לפני',sun?{h:1,min:[c0,'הכנת הצנטריפוגה מסתיימת']}:H),r=a('cent',q.beer||'ריצה',c,q.vol/((fast?.[i]??F[i])?P.rf:P.rt)*60,'',`מיכל ${q.fr} ל-${q.to}, ${q.vol.toLocaleString('en')} ל׳`,'כשרואים את הקצב, לבחור למעלה עכורה או צלולה. להיות ליד לפני הסיום',{min:[c,'הכנת הצנטריפוגה מסתיימת']});
-  cip('צנטריפוגה',r,P.cc,'','','ה-CIP חייב להיות פנוי ברגע שהצנטריפוגה מסיימת',{now:r});jobs.push({tk:q.fr,ready:r,why:'התרוקן בצנטריפוגה'})});
+ const jobs=carry,done={};carry=[];let hp=null,hz=null;
+ if(u.hgs.length){const q=u.hgs[0];const h1=a('hop','חיטוי והרכבה',P.day+P.hs,P.ha,'',bt(q),'לבדוק gravity לפני',{h:1,key:'hop|הכנה וכשות'});hp=a('hop','כשות וסחרור, '+(tl(q.tk)||q.beer),h1,M(30,P.hc-h1),'',bt(q),'הכנסת כשות 10 עד 15 דק׳, אחר כך הסחרור רץ לבד. להחזיר בירה למיכל פעמיים',{min:[h1,'החיטוי וההרכבה מסתיימים']});hz=a('hop','סגירה ופירוק',M(P.hc,hp),P.hd,'',tl(q.tk),'',{h:1,min:[hp,'הסחרור מסתיים']})}
+ u.cents.forEach(q=>{const sun=day.l==='א',c0=sun?a('cent','הכנת צנטריפוגה',P.day,P.cx,'',`200 ל׳ מים במיכל ${q.to} וחיבור ${q.fr} ל-${q.to}`,'רק בימי ראשון. בשאר השבוע זה נעשה ערב לפני',H):P.day,c=a('cent','הכנה',c0,P.cs,'',`מיכל ${q.fr} ל-${q.to}`,sun?'':'המים והחיבור נעשים ערב לפני',sun?{h:1,min:[c0,'הכנת הצנטריפוגה מסתיימת']}:H),r=a('cent',`${q.beer||'ריצה'} ממיכל ${q.fr} ל-${q.to}`,c,q.vol/((fast?.[i]??F[i])?P.rf:P.rt)*60,'',`מיכל ${q.fr} ל-${q.to}, ${q.vol.toLocaleString('en')} ל׳`,'כשרואים את הקצב, לבחור למעלה עכורה או צלולה. להיות ליד לפני הסיום',{key:'cent|'+(q.beer||'ריצה'),min:[c,'הכנת הצנטריפוגה מסתיימת']});
+  const ce=cip('צנטריפוגה',r,P.cc,'','','ה-CIP חייב להיות פנוי ברגע שהצנטריפוגה מסיימת',{now:r});done[q.fr]=cip('מיכל '+q.fr,ce,P.ct,'','התרוקן בצנטריפוגה','מיד אחרי ניקוי הצנטריפוגה',{min:[r,'המיכל מתרוקן']});clean.add(q.fr)});
+ const fb=u.brews.filter(b=>b.first);let hb=P.day;fb.forEach((b,z)=>{const ln=P.hx+P.hq,end=b.at==='am'?amE:pmE,want=z?P.h2:P.ht,lo=z?hb:hb+P.sn;
+  /* the free slot on the CIP nearest to the usual hour */
+  let x=fit(M(want,lo),P.hx),e0=null;for(let m=Math.floor(want/5)*5;m>=lo;m-=5)if(fit(m,P.hx)===m){e0=m;break}if(e0!=null&&(x+ln>end||want-e0<x-want))x=e0;
+  const y=z?hb:a('san','מיכל אחסון שמרים',x-P.sn,P.sn,'','לפני הקצירה','חיבור צינורות, מים וחומצה פראצטית. פעם אחת ביום',H);a('yeast','קצירה ל'+b.beer,y>x?fit(y,P.hx):x,ln,'',tl(b.tk),'השמרים הראשונים נזרקים לביוב, ובזמן הזה ה-CIP צריך להיות פנוי',{h:1,min:[y,z?'השמרים הקודמים יוצאים ממיכל האחסון':'חיטוי מיכל האחסון מסתיים'],max:[end,'הבירה מגיעה למיכל']});
+  const h=T[T.length-1].s;cip('קצירת שמרים',h,P.hx,'','השמרים הראשונים לביוב','ה-CIP לא מנקה כאן, הוא רק צריך להיות פנוי',{fix:1,y:1,min:[h,'הקצירה מתחילה'],max:[h+P.hx,'השמרים הראשונים כבר נזרקו']});hb=end});
  let cb=null;if(be!=null)cb=cip('בקבוק',be,P.cb,'','','',{min:[be,'מילוי הבקבוק מסתיים']});
  let pe=null;if(pas){const m=M(cb??0,ke??0,g+P.b4);pe=cip('מפסטרת וחביות',M(m,P.noon),P.cp,'','','',{min:[m,'המילוי וה-CIP של הבקבוק מסתיימים']})}
  if(hz!=null)pe=M(pe??0,cip('HopGun',hz,P.ch,'','','',{min:[hz,'פירוק ה-HopGun מסתיים']}));
- const ends=M(0,be??0,ke??0);for(const q of[...u.bots,...u.kegs]){if(q.end&&q.tk&&!jobs.some(z=>z.tk===q.tk))jobs.push({tk:q.tk,ready:M(...T.filter(t=>/^(bot|keg)$/.test(t.l)&&t.e!=null&&t.det.includes('מיכל '+q.tk+',')).map(t=>t.e),P.day),why:'התרוקן במילוי'});if(q.end2&&!jobs.some(z=>z.tk===q.end2))jobs.push({tk:q.end2,ready:ends,why:'התרוקן במילוי'})}
+ const ends=M(0,be??0,ke??0);for(const q of[...u.bots,...u.kegs]){if(q.end&&q.tk&&done[q.tk]==null&&!jobs.some(z=>z.tk===q.tk))jobs.push({tk:q.tk,ready:M(...T.filter(t=>/^(bot|keg)$/.test(t.l)&&t.e!=null&&t.det.includes('מיכל '+q.tk+',')).map(t=>t.e),P.day),why:'התרוקן במילוי'});if(q.end2&&!jobs.some(z=>z.tk===q.end2))jobs.push({tk:q.end2,ready:ends,why:'התרוקן במילוי'})}
  const need=new Set([...u.brews.filter(b=>b.first).map(b=>b.tk),...u.cents.map(c=>c.to),...(nx?[...nx.brews.filter(b=>b.first).map(b=>b.tk),...nx.cents.map(c=>c.to)]:[])]);
- const done={};jobs.sort((x,y)=>need.has(y.tk)-need.has(x.tk));for(const q of jobs){const at=fit(M(q.ready,P.day),P.ct),key='cip|מיכל '+q.tk;if(nx&&!need.has(q.tk)&&!(key in mv)&&at+P.ct>M(pe??0,P.noon+60)+1){carry.push({...q,ready:0,why:q.why+' אתמול'});continue}done[q.tk]=cip('מיכל '+q.tk,M(q.ready,P.day),P.ct,'',q.why,'',q.ready?{min:[q.ready,'המיכל מתרוקן']}:{});clean.add(q.tk)}
- let sz=null;u.brews.forEach(b=>{if(b.first&&done[b.tk]!=null){const e=b.at==='am'?amE:pmE;sz=a('tank','חיטוי מיכל '+b.tk,done[b.tk],P.st,'','לפני '+b.beer,'',{h:1,min:[done[b.tk],'ניקוי המיכל מסתיים'],max:[e,'הבירה מגיעה למיכל']})}});
- const fb=u.brews.filter(b=>b.first);if(fb.length)a('yeast',fb.length>1?'שתי קצירות':'קצירה ל'+fb[0].beer,P.day+105,fb.length*P.hv,'','ל'+fb.map(b=>b.beer).join(' ול'),'לפני שהבירה מגיעה למיכל',{h:1,max:[fb[0].at==='am'?amE:pmE,'הבירה הראשונה מגיעה למיכל']});
- if(nx){const nk=nx.kegs.reduce((q,x)=>q+x.n,0);if(nk)a('keg','שטיפת '+nk+' חביות',M(P.noon,u.kegs.length?P.on+P.san+P.gas+P.b4+u.kegs.reduce((q,x)=>q+x.n,0)/20*P.keg:0),nk/20*P.kw,'','למחר','',H);
-  const np=[...new Set([...nx.kegs,...nx.bots].map(q=>q.tk).filter(Boolean))],nb=nx.brews.filter(b=>b.first&&b.tk),L2=[np.length?'מפסטרת על מיכל '+np[0]:'',...nx.cents.map(c=>`200 ל׳ מים במיכל ${c.to} וחיבור ${c.fr} ל-${c.to}`),nb.length?'חיטוי מיכל '+nb.map(b=>b.tk).join(' ו-'):'',nx.bots.length?'קרטונים ל-'+nx.bots.reduce((q,x)=>q+x.n,0)+' משטחים':'',nx.cantr.length?'חיטוי וקירור מיכל הפחיות וחיטוי הקו אליו':''].filter(Boolean),unk=[...new Set([...nb.map(b=>b.tk),...nx.cents.map(c=>c.to)])].filter(t=>!clean.has(t));
-  if(L2.length)a('tank','הכנות למחר',pe??P.noon+60,null,'',L2.join('. '),unk.length?'לוודא שכבר עברו CIP: מיכל '+unk.join(', '):'')}
+ jobs.sort((x,y)=>need.has(y.tk)-need.has(x.tk));for(const q of jobs){const at=fit(M(q.ready,P.day),P.ct),key='cip|מיכל '+q.tk;if(nx&&!(key in mv)&&at+P.ct>P.lt+1){carry.push({...q,ready:0,why:q.why+' אתמול'});continue}done[q.tk]=cip('מיכל '+q.tk,M(q.ready,P.day),P.ct,'',q.why,'בחלון הראשון שבו ה-CIP פנוי',q.ready?{min:[q.ready,'המיכל מתרוקן']}:{});clean.add(q.tk)}
+ let sz=P.sa;fb.forEach(b=>{if(!b.tk)return;const c=done[b.tk],e=b.at==='am'?amE:pmE;sz=a('san','מיכל '+b.tk,M(sz,c??0),P.sn,'','לפני בישול '+b.beer,'',{h:1,...(c!=null?{min:[c,'ניקוי המיכל מסתיים']}:{}),max:[e,'הבירה מגיעה למיכל']})});
+ if(nx){const nk=nx.kegs.reduce((q,x)=>q+x.n,0);if(nk)a('prep','שטיפת '+nk+' חביות',M(P.noon,u.kegs.length?P.on+P.san+P.gas+P.b4+u.kegs.reduce((q,x)=>q+x.n,0)/20*P.keg:0),nk/20*P.kw,'','למחר','',{h:1,key:'keg|שטיפת '+nk+' חביות'});
+  const np=[...new Set([...nx.kegs,...nx.bots].map(q=>q.tk).filter(Boolean))],nb=nx.brews.filter(b=>b.first&&b.tk),L2=[np.length?'מפסטרת על מיכל '+np[0]:'',...nx.cents.map(c=>`200 ל׳ מים במיכל ${c.to} וחיבור ${c.fr} ל-${c.to}`),].filter(Boolean),unk=[...new Set([...nb.map(b=>b.tk),...nx.cents.map(c=>c.to)])].filter(t=>!clean.has(t));
+  if(nx.bots.length)a('prep','קרטונים ל-'+nx.bots.reduce((q,x)=>q+x.n,0)+' משטחים',be??pe??P.noon+60,null,'','למחר','הזמן לא ידוע');
+  if(nx.cantr.length)a('san','מיכל הפחיות והקו אליו',pe??P.noon+60,null,'','למחר, כולל קירור','הזמן לא ידוע');
+  if(L2.length||unk.length)a('prep','הכנת ציוד',pe??P.noon+60,null,'',L2.join('. '),unk.length?'לוודא שכבר עברו CIP: מיכל '+unk.join(', '):'')}
  if(day.l==='ה'&&!u.brews.length)a('cip','מערכת הבישול',P.day,null,'','ניקיון שבועי','המשך לא ידוע');
  R.push(T)});return R}
 /* clashes: the one CIP, one person on two hands-on jobs, and steps out of order. "a / b" means either, so it is not checked */
-const ROLE={past:'מפעיל מפסטרת',keg:'ממלא חביות',bot:'מפעיל בקבוק',can:'מפעיל פחיות',cent:'מפעיל צנטריפוגה',yeast:'קציר שמרים',hop:'מפעיל HopGun',tank:'הכנות וחיטויים',chk:'בדיקות',cip:'תפעול CIP'},role=t=>t.n.startsWith('מחליף')?'מחליף':t.l==='brew'?(t.n.startsWith('טחינה')?'טחינה':'בשלן'):t.n.startsWith('שטיפת')||t.n.startsWith('חביות ו')?'הכנות וחיטויים':ROLE[t.l];
+const ROLE={past:'מפעיל מפסטרת',keg:'ממלא חביות',bot:'מפעיל בקבוק',can:'מפעיל פחיות',cent:'מפעיל צנטריפוגה',yeast:'קציר שמרים',hop:'מפעיל HopGun',san:'חיטויים',prep:'הכנות למחר',tank:'העברות',chk:'בדיקות',cip:'תפעול CIP'},role=t=>t.o?.y?'קציר שמרים':t.n.startsWith('מחליף')?'מחליף':t.l==='brew'?(t.n.startsWith('טחינה')?'טחינה':'בשלן'):ROLE[t.l];
 let NAMES=[],WHO={};const txt=x=>!names&&NAMES.some(n=>x.includes(n))?'':x;
-const dflt=t=>WHO[t.l==='cip'?(/^(מיכל|צנטריפוגה)/.test(t.n)?'CIP צנטריפוגה ומיכלים':'CIP'):t.l==='brew'&&role(t)==='בשלן'&&t.s>=P.noon?'בשלן צהריים':role(t)]||'';
+const dflt=t=>WHO[t.n==='קצירת שמרים'?'קציר שמרים':t.l==='cip'?(/^(מיכל|צנטריפוגה)/.test(t.n)?'CIP צנטריפוגה ומיכלים':'CIP'):t.l==='brew'&&role(t)==='בשלן'&&t.s>=P.noon?'בשלן צהריים':role(t)]||'';
 /* what sets the end of the day: walk back from the last cleaning */
-function why(T){const c=T.filter(t=>t.l==='cip'&&t.e!=null);if(!c.length)return null;let t=c.reduce((x,y)=>y.e>x.e?y:x);const ch=[t],end=t.e;
+function why(T){const c=T.filter(t=>t.l==='cip'&&!t.o.y&&t.e!=null);if(!c.length)return null;let t=c.reduce((x,y)=>y.e>x.e?y:x);const ch=[t],end=t.e;
  for(let g=0;g<12;g++){const p=T.filter(x=>x.l!=='chk'&&x.e!=null&&x!==t&&!ch.includes(x)&&Math.abs(x.e-t.s)<1&&(x.l==='cip'||t.o.min&&Math.abs(t.o.min[0]-x.e)<1||t.o.now!=null&&Math.abs(t.o.now-x.e)<1||x.l==='cent'&&t.l==='cent')).sort((x,y)=>(x.l!=='cip')-(y.l!=='cip')||(y.e-y.s)-(x.e-x.s))[0];if(!p)break;ch.unshift(p);t=p}
  const d0=ch.filter(x=>x.l!=='cip').sort((x,y)=>(y.e-y.s)-(x.e-x.s))[0]||ch[0];
  return{end,ch,drv:d0,busy:c.reduce((q,x)=>q+x.e-x.s,0),wait:c.reduce((q,x)=>q+Math.max(0,x.s-(x.o.now??x.o.min?.[0]??x.s)),0)}}
@@ -197,15 +208,43 @@ function check(T){const C=[],add=(x,ks)=>C.push({x,ks}),hit=(p,q)=>p.e!=null&&q.
   if(max&&t.e>max[0]+E)add(`${full(t)} נגמר ב-${hm(t.e)}, אבל כבר ב-${hm(max[0])} ${max[1]}`,[t.k]);
   if(now!=null&&Math.abs(t.s-now)>E)add(`הצנטריפוגה מסיימת ב-${hm(now)} ולא יכולה לחכות, אבל ה-CIP שלה ב-${hm(t.s)}`,[t.k]);
   T.slice(i+1).forEach(u=>{if(!hit(t,u))return;const from=hm(M(t.s,u.s));
-   if(t.l==='cip'&&u.l==='cip')add(`שני ניקויים ב-CIP מ-${from}: ${t.n} וגם ${u.n}`,[t.k,u.k]);
+   if(t.l==='cip'&&u.l==='cip')add(`ה-CIP תפוס פעמיים מ-${from}: ${t.n} וגם ${u.n}`,[t.k,u.k]);
    if(names&&t.o.h&&u.o.h)ppl(t).filter(x=>ppl(u).includes(x)).forEach(x=>add(`${x} בשני מקומות מ-${from}: ${full(t)}, וגם ${full(u)}`,[t.k,u.k]))})});
  return C}
+/* ---------- tanks: the table in the schedule, rolled forward by what the schedule plans ---------- */
+const KL=20,BL=570,nf=v=>Math.round(v).toLocaleString('en'),dayOf=(w,x)=>{const t=new Date(w.id+'T00:00');t.setDate(t.getDate()+'אבגדה'.indexOf(x.l));return t},kin=(x,y)=>!!x&&!!y&&(x.includes(y)||y.includes(x)||x.split(' ').some(q=>q.length>2&&y.split(' ').includes(q)));
+const from0=()=>{const t=new Date(SRC.mod||SRC.at||Date.now()),n=t.getHours()*60+t.getMinutes()>=P.tu;t.setHours(0,0,0,0);if(n)t.setDate(t.getDate()+1);return t};
+function tanksAt(stop){const S={},al=[];for(const k in SRC.tanks||{}){const q=SRC.tanks[k];S[k]={cap:q.cap,vol:q.vol||0,beer:q.beer||'',b:q.b||'',st:q.st||''}}
+ let ev={},base=copy(S);const z=from0();
+ for(const w of SRC.weeks)for(let i=0;i<w.days.length;i++){const day=w.days[i],t=dayOf(w,day);if(t<z||t>stop)continue;const u=w.id===wid&&U[i]?U[i]:understand(day,i,w.days,SRC.tanks||{}),on=' ('+day.dt+')';ev={};base=copy(S);
+  const E1=(k,x)=>(ev[k]??=[]).push(x),find=b=>[...u.kegs,...u.bots].find(q=>q.tk&&kin(q.beer,b))?.tk||Object.keys(S).find(k=>S[k].vol&&kin(S[k].beer,b));
+  const out=(k,v,x,end)=>{const q=S[k];if(!q)return 0;if(q.vol&&v>q.vol*1.05+100)al.push(`מיכל ${k}${on}: מתוכננים ${nf(v)} ל׳, ויש בו בערך ${nf(q.vol)}`);else if(!q.vol)al.push(`מיכל ${k}${on}: מתוכננת הוצאה, אבל לפי הטבלה הוא ריק`);const g=end?q.vol:Math.min(v,q.vol);q.vol=end?0:Math.max(0,q.vol-v);E1(k,x);return g};
+  const into=(k,v,beer,x,st,b='')=>{const q=S[k];if(!q)return;if(q.vol>0&&!kin(q.beer,beer)){al.push(`מיכל ${k}${on}: מתוכנן להתמלא ב${beer}, אבל בטבלה עוד רשומים בו ${nf(q.vol)} ל׳ ${q.beer}. אם הוא כבר ריק, צריך לעדכן את הטבלה`);q.vol=0}if(!q.vol){q.beer=beer;q.b=b}q.vol+=v;q.st=st;if(q.vol>q.cap*1.1)al.push(`מיכל ${k}${on}: יגיע לבערך ${nf(q.vol)} ל׳, יותר מהנפח שלו`);E1(k,x)};
+  const use={},add=(k,v,x,end)=>{if(!k)return;const q=use[k]??={v:0,x:[],end:false};q.v+=v;q.x.push(x);q.end=q.end||end};
+  for(const[A1,lt,nm]of[[u.kegs,KL,'חביות'],[u.bots,BL,'משטחי בקבוק']])for(const q of A1){let v=q.n*lt;if(q.also){const a0=q.end2?Math.min(v,S[q.also]?.vol||0):0;if(q.end2){add(q.also,a0,'חלק מ-'+q.n+' '+nm,true);v-=a0}}add(q.tk,v,q.n+' '+nm,q.end)}
+  u.cantr.forEach(q=>add(find(q.beer),q.vol,q.vol?'העברה לפחיות, '+nf(q.vol)+' ל׳':'העברה לפחיות, הכמות לא כתובה',false));
+  for(const k in use)out(k,use[k].v,use[k].x.join(', '),use[k].end);
+  u.moves.forEach(x=>{const to=+(x.match(/ל(?:-|מיכל)?\s*-?\s*(\d{1,2})(?!\d)/)||[])[1],b=beerOf(x),fr=+(x.match(/מ(?:מיכל)?\s*-?\s*\(?(\d{1,2})(?!\d)/)||x.match(/\((\d{1,2})\)/)||[])[1]||find(b),v=lit(x);if(!fr||!to||!S[fr]||!S[to]||+fr===to)return;const n=v||S[fr].vol,be=S[fr].beer,bb=S[fr].b;out(fr,n,'העברה למיכל '+to,!v);into(to,n,be||b,'העברה ממיכל '+fr,S[fr].st,bb)});
+  u.cents.forEach(c=>{const q=S[c.fr];if(!q)return;const n=c.lit||q.vol||c.vol,be=q.beer||c.beer,bb=q.b;out(c.fr,n,'צנטריפוגה למיכל '+c.to,true);into(c.to,n,be,'צנטריפוגה ממיכל '+c.fr,'אחרי צנטריפוגה',bb)});
+  u.brews.forEach(b=>{if(b.tk&&S[b.tk]){const n=b.vol||(S[b.tk].cap<=2000?2000:4000);into(b.tk,n,b.beer,'בישול '+b.beer+', '+nf(n)+' ל׳','תסיסה')}})}
+ return{S,base,ev,al}}
+let tday=-1;
+function drawT(){if(!WK)return;const z=from0(),D=WK.days.map(x=>dayOf(WK,x)),ok=D.map(t=>t>=z),all=tanksAt(D[D.length-1]).al;$('tb').textContent='מצב המיכלים'+(all.length?' ('+all.length+' לבדיקה)':'');
+ if(!$('tw').open)return;if(tday>=0&&!ok[tday])tday=-1;
+ const now=tday<0,R=now?tanksAt(new Date(0)):tanksAt(D[tday]),K=Object.keys(R.S).sort((a,b)=>a-b);
+ $('td').innerHTML=`<button data-t="-1" aria-pressed="${now}">עכשיו</button>`+WK.days.map((x,i)=>ok[i]?`<button data-t="${i}" aria-pressed="${i===tday}">סוף יום ${esc(x.l)}׳ ${esc(x.dt)}</button>`:'').join('');
+ const row=k=>{const q=R.S[k],b0=R.base[k].vol,e=now?null:R.ev[k],lo=Math.min(b0,q.vol),same0=kin(R.base[k].beer,q.beer)||!q.vol,pc=v=>Math.min(100,v/q.cap*100),keep=!e?q.vol:same0&&!(q.vol&&e.some(x=>/צנטריפוגה למיכל/.test(x)))?lo:0,inn=e?q.vol-keep:0,ot=e&&q.vol<b0?b0-q.vol:0;
+  return`<div class="tn${q.vol?'':' e'}"><b>${k}</b><div><div class="h"><strong>${q.vol?esc(q.beer):ot?'התרוקן':'ריק'}</strong><span>${nf(q.vol)} מתוך ${nf(q.cap)} ל׳</span></div><div class="tb" aria-hidden="true"><i style="width:${pc(keep)}%"></i><i class="up" style="width:${pc(inn)}%"></i><i class="out" style="width:${Math.min(100-pc(q.vol),pc(ot))}%"></i></div>${e?`<p>${e.map(esc).join('<br>')}</p>`:''}${q.vol&&(q.b||q.st)?`<p class="soft">${esc([q.b?'אצווה '+q.b:'',q.st].filter(Boolean).join(', '))}</p>`:''}</div></div>`};
+ const ch=now?[]:K.filter(k=>R.ev[k]),rest=K.filter(k=>!ch.includes(k)),G=(h,a)=>a.length?`<h3>${h}</h3><div class="tg">${a.map(row).join('')}</div>`:'';
+ $('tc').innerHTML=(K.length?'':'<p>לא נמצאה טבלת מיכלים בלו"ז.</p>')+(all.length?`<ul id="tal">${all.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(now?G('מלאים',rest.filter(k=>R.S[k].vol))+G('ריקים',rest.filter(k=>!R.S[k].vol)):G('משתנים ביום הזה',ch)+G('בלי שינוי',rest))+`<p class="soft" style="margin-top:18px">${SRC.mod?'הלו"ז עודכן ב-'+when(SRC.mod):'הלו"ז נקרא ב-'+when(SRC.at)}. ${now?'':`הצפי מתחיל מהטבלה ומוסיף את מה שמתוכנן מ-${z.getDate()}.${z.getMonth()+1} והלאה. חבית 20 ל׳, משטח בקבוק 570 ל׳, בישול 4,000 ל׳ (2,000 במיכלים 17 ו-18). פחת לא מחושב.`}</p>`}
+$('tb').onclick=()=>{tday=dayOf(WK||{id:'2000-01-02'},WK?.days[d]||{l:'א'})>=from0()?d:-1;if(!WK)return;$('tw').showModal();drawT();$('tw').scrollTop=0};$('tx').onclick=()=>$('tw').close();$('tw').onclick=e=>{if(e.target===$('tw'))$('tw').close()};
+$('td').onclick=e=>{const t=e.target.dataset.t;if(t!=null){tday=+t;drawT();$('tw').scrollTop=0}};
 const A=360,W=870;let HPX=65,loaded=false,loadedM=false;
 function draw(){
  if(!WK){$('say').textContent='עוד לא נקרא שבוע. לחץ על קרא מהלו"ז.';return}
  if(d>=WK.days.length)d=0;
  HPX=(Math.max(1200,$('board').clientWidth)-92)/14.5;
- const T=plan(d,P),C=check(T),DY=WK.days,ap=AP[d]||[],C0=C.filter(c=>!ap.includes(c.x)),C1=C.filter(c=>ap.includes(c.x)),mvd=new Set(T.filter(t=>t.moved).map(t=>t.k)),bad=new Set(C0.flatMap(c=>c.ks.some(k=>mvd.has(k))?c.ks.filter(k=>mvd.has(k)):c.ks)),end=x=>x.e??x.s,cip=T.filter(t=>t.l==='cip'&&t.e!=null);
+ const T=plan(d,P),C=check(T),DY=WK.days,ap=AP[d]||[],C0=C.filter(c=>!ap.includes(c.x)),C1=C.filter(c=>ap.includes(c.x)),mvd=new Set(T.filter(t=>t.moved).map(t=>t.k)),bad=new Set(C0.flatMap(c=>c.ks.some(k=>mvd.has(k))?c.ks.filter(k=>mvd.has(k)):c.ks)),end=x=>x.e??x.s,cip=T.filter(t=>t.l==='cip'&&!t.o.y&&t.e!=null);
  const ce=cip.length?M(...cip.map(end)):0,ks=T.find(t=>/^\d+ חביות/.test(t.n)),tot=cip.reduce((q,t)=>q+t.e-t.s,0);
  const ND=NM[DY[d].l];$('ttl').textContent='השבוע במבשלה, '+DY[0].dt+' עד '+DY[DY.length-1].dt;
  $('say').textContent='יום '+ND+': '+(ce?`ה-CIP מתפנה ב-${hm(ce)}, אחרי ${Math.floor(tot/60)}:${p2(Math.round(tot%60))} שעות ניקוי.`+(ks?` החביות מסיימות ב-${hm(T.filter(t=>/^\d+ חביות/.test(t.n)).reduce((q,t)=>M(q,t.e),0))}.`:''):'אין היום ניקויים שהזמן שלהם ידוע.');
@@ -234,7 +273,7 @@ function draw(){
 <div class="row" style="align-items:end">${names?`<label>מי עושה<input id="mw" list="nm" maxlength="60" value="${esc(t.w)}" placeholder="הוסף שם"></label>`:''}${bad.has(t.k)?'<button id="free">מצא שעה פנויה</button>':''}${t.moved?'<button id="un">החזר למקום</button>':''}</div>`;
  if(fid&&$('det').querySelector('#'+CSS.escape(fid)))$(fid).focus({preventScroll:true});
  $('undo').disabled=!hist.length;$('back').hidden=!Object.keys(O[d]||{}).length&&!Object.keys(N[d]||{}).length&&!(AP[d]||[]).length;
- $('lh').textContent='סדר היום, יום '+ND+(who?', '+who:'');
+ drawT();$('lh').textContent='סדר היום, יום '+ND+(who?', '+who:'');
  $('list').innerHTML=T.filter(mine).sort((a,b)=>a.s-b.s).map(t=>`<tr><td>${hm(t.s)}${t.e==null?'':'<br>'+hm(t.e)}</td><td><i style="background:${L[t.l][1]}"></i>${esc(L[t.l][0]+': '+t.n)}${txt(t.det)?`<small>${esc(t.det)}</small>`:''}</td><td>${esc(names?t.w||'לא שובץ':role(t))}</td></tr>`).join('')||'<tr><td></td><td>אין משימות ביום הזה</td><td></td></tr>';
  for(const k in PD){const e=$('p-'+k);if(e&&document.activeElement!==e)e.value=PD[k][2]?hm(P[k]):P[k]}}
 $('pp').innerHTML=Object.entries(PD).map(([k,v])=>`<label>${esc(v[0])}<input id="p-${k}" ${v[2]?'type="time"':'type="number" min="1" inputmode="numeric"'}></label>`).join('');
@@ -274,7 +313,11 @@ function openWeek(id,day){if(!SRC?.weeks?.length)return draw();WK=SRC.weeks.find
  $('week').innerHTML=[...SRC.weeks].reverse().map(w=>`<option value="${esc(w.id)}"${w.id===wid?' selected':''}>${esc(w.days[0].dt)} עד ${esc(w.days[w.days.length-1].dt)}</option>`).join('');
  off?.();off=null;if(db){const me=wid;off=db.doc('weeks/'+wid).onSnapshot(q=>{if(me!==wid)return;if(q.exists||!q.metadata?.fromCache)loadedM=true;if(!busy&&!drag&&q.exists){takeM(q.data());draw()}},()=>{})}else{try{takeM(JSON.parse(localStorage.getItem(LS+wid)))}catch{}}draw()}
 const best=()=>{const n=new Date,t=[n.getFullYear(),p2(n.getMonth()+1),p2(n.getDate())].join('-'),L1=SRC.weeks.map(w=>w.id),en=L1.filter(x=>new Date(x+'T00:00')>=new Date(n.getFullYear(),n.getMonth(),n.getDate()-4));return en[0]||L1[L1.length-1]};
-const stamp=()=>{const t=new Date(SRC?.at||0);$('rst').textContent=SRC?.at?`נקרא ב-${t.getDate()}.${t.getMonth()+1}, ${p2(t.getHours())}:${p2(t.getMinutes())}`:''};
+const when=x=>{const t=new Date(x);return`${t.getDate()}.${t.getMonth()+1}, ${p2(t.getHours())}:${p2(t.getMinutes())}`};let FM=0;
+const stamp=()=>{const m=SRC?.mod;$('rst').textContent=!SRC?.at?'':m?`הלו"ז עודכן ב-${when(M(FM,m))}. `+(FM>m?'השינוי האחרון עוד לא נקרא לגאנט.':FM?'הגאנט מעודכן.':`נקרא ב-${when(SRC.at)}.`):`נקרא ב-${when(SRC.at)}`;$('rst').classList.toggle('late',FM>m)};
+/* asks only for the time of the last change, and reads again when there is something new */
+async function fresh(){if(!window.claude?.stat||!SRC||drag||sel||$('read').disabled)return;try{FM=+(await window.claude.stat()).mod||0}catch{return}stamp();if(FM>(SRC.mod||0)&&!document.body.classList.contains('view'))$('read').click()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fresh,1200)});setInterval(()=>{if(!document.hidden)fresh()},3e5);
 function setSrc(v,keep){if(!v?.weeks?.length)return;SRC=v;const w=keep&&SRC.weeks.some(x=>x.id===wid)?wid:best(),day=keep?d:undefined;stamp();openWeek(w,day)}
 /* the file's bytes, wherever the connector's answer holds them */
 function b64(v,n=0){if(n>8||v==null)return'';if(typeof v==='string'){if(/^UEsD/.test(v))return v;if(/^\s*[{\[]/.test(v))try{return b64(JSON.parse(v),n+1)}catch{}return''}if(typeof v==='object')for(const k of Object.values(v)){const q=b64(k,n+1);if(q)return q}return''}
@@ -282,7 +325,7 @@ const FILE='';let ffp=null;
 const unzip=()=>window.fflate?Promise.resolve(window.fflate):ffp??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';e.onload=()=>ok(window.fflate);e.onerror=()=>{ffp=null;no(new Error('ספריית הקריאה לא נטענה'))};document.head.append(e)});
 async function bytesIn(u8){const ff=await unzip(),v=weeks(readBook(u8,ff));if(!v.weeks.length)throw new Error('לא מצאתי שבועות בקובץ');v.at=Date.now();return v}
 $('read').onclick=async()=>{const B=$('read');if(!mcp){$('rst').textContent='אין חיבור לסקריפט.';return}B.disabled=true;$('rst').textContent='קורא מהלו"ז…';
- try{const q=await mcp.callTool('Google Drive','download_file_content',{fileId:FILE}),z=b64(q);if(!z)throw new Error('הקובץ לא הגיע');const v=await bytesIn(Uint8Array.from(atob(z.replace(/\s/g,'')),c=>c.charCodeAt(0)));setSrc(v,true);$('rst').textContent='נקרא עכשיו';
+ try{const q=await mcp.callTool('Google Drive','download_file_content',{fileId:FILE}),z=b64(q);if(!z)throw new Error('הקובץ לא הגיע');const v=await bytesIn(Uint8Array.from(atob(z.replace(/\s/g,'')),c=>c.charCodeAt(0)));v.mod=+q?.mod||0;FM=v.mod;setSrc(v,true);if(!v.mod)$('rst').textContent='נקרא עכשיו';
   if(db)db.doc('settings/source').set(JSON.parse(JSON.stringify(v))).catch(()=>{$('rst').textContent='נקרא, אבל לא נשמר למכשירים אחרים'})}
  catch(e){const c=e?.code||'';$('rst').textContent='הקריאה לא הצליחה'+(/denied|consent|not_connected|unauth/i.test(c)?': צריך לאשר או לחבר את Google Drive.':'. נסה שוב.')+(c?' ('+c+')':e?.message?' ('+e.message+')':'')}finally{B.disabled=false}};
 $('board').addEventListener('scroll',()=>{$('hrs').scrollLeft=$('board').scrollLeft},{passive:true});
@@ -293,7 +336,7 @@ const boot=async h=>{draw();names=h?.names===true;who=String(h?.who||'');
   db.doc('settings/people').onSnapshot(q=>{if(q.exists){const v=q.data();NAMES=Array.isArray(v.names)?v.names.map(String):[];WHO=v.who||{};mem.k='';draw()}},()=>{});
   db.doc('settings/times').onSnapshot(s=>{if(s.exists||!s.metadata?.fromCache)loaded=true;if(!busy&&s.exists){take(s.data());draw()}},()=>{})}
  else{try{take(JSON.parse(localStorage.getItem(LS)))}catch{}draw()}
- try{mcp=await window.claude?.use?.('mcp')||null}catch{mcp=null}};
+ try{mcp=await window.claude?.use?.('mcp')||null}catch{mcp=null}fresh()};
 window.claude?.hot?.snapshot?.(()=>({d,who,names,w:wid}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 let bw=0;const ro=new ResizeObserver(()=>{const w=$('board').clientWidth;if(w!==bw){bw=w;draw()}});ro.observe($('board'));
